@@ -1,6 +1,23 @@
-def main():
-    print("Hello from user-management-system!")
+import psycopg2
 
+# Connect to existing database (postgres)
+connection = psycopg2.connect(
+    dbname="userms",
+    user="postgres",
+    password="sirhid16#",
+    host="localhost",
+    port="5432",
+)
 
-if __name__ == "__main__":
-    main()
+# Create Cursor for database
+cursor = connection.cursor()
+
+# Retrieve existing Table
+cursor.execute("SELECT * FROM users;")
+rows = cursor.fetchall()
+for row in rows:
+    print(row)
+
+# connection.commit()
+# cursor.close()
+# connection.close()
